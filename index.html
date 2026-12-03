@@ -454,6 +454,8 @@ function fillHtml(h,key,preview){const v=values(key);const box=document.createEl
     else if(preview){const mk=document.createElement("mark");mk.className="miss";mk.textContent=part;frag.appendChild(mk)}else frag.appendChild(document.createTextNode(part))});
     n.parentNode.replaceChild(frag,n)});return box.innerHTML}
 function labelsFor(scope){const s=new Set(["Program","Program code","Intake"]);const ps=scope==="admin"?data.programs:data.programs.filter(p=>p.id===scope);
+  let on=false,ip=false,any=false;ps.forEach(p=>p.intakes.forEach(i=>i.dates.forEach(d=>{if(!d.label)return;any=true;if(/^\s*online/i.test(d.label))on=true;if(/^\s*in[\s-]*person/i.test(d.label))ip=true})));
+  if(any){s.add("Schedule");s.add("Date range");if(on)s.add("Online dates");if(ip)s.add("In-person dates")}
   ps.forEach(p=>p.intakes.forEach(i=>i.dates.forEach(d=>d.label&&s.add(d.label.trim()))));if(s.size===3)DEF_DATES.forEach(x=>s.add(x));return[...s]}
 
 /* ---------- views ---------- */
