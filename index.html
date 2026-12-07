@@ -93,7 +93,7 @@ header{position:relative;isolation:isolate}
 .cornerwrap{border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:4px 14px 14px}.cornersum{cursor:pointer;font-weight:800;padding:10px 0;list-style:none}.cornerwrap[open]>.cornersum{display:none}
 @media(max-width:900px){.cornerwrap[open]>.cornersum{display:block}.corner>h3{display:none}}
 .corner h4{font-size:15px}.calhd{display:flex;align-items:center;justify-content:space-between;margin:4px 0 6px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cw{text-align:center;font-size:12px;font-weight:700;color:var(--mut)}
+.bcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cw{text-align:center;font-size:12px;font-weight:700;color:var(--mut)}
 .cd{min-height:44px;padding:2px;border:1px solid transparent;border-radius:8px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-weight:600;font-size:13px;gap:0}.cd.empty{background:transparent}
 .cd.we{background:color-mix(in srgb,var(--bg) 70%,var(--line))}.cd.hol .dn{color:var(--bad)}.cd.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.cd.sel{background:var(--acc);color:var(--on)}.cd.sel .dn{color:var(--on)}
 .dots{display:flex;gap:2px;align-items:center;min-height:14px;font-size:11px;line-height:1}.dot{display:inline-block;width:6px;height:6px;border-radius:50%}.dot.n{background:var(--warn)}.dot.s{background:var(--info)}
@@ -1524,7 +1524,7 @@ function birthdayCorner(){const t=today();if(bcY==null){bcY=t.getFullYear();bcM=
   return`<div class="corner"><h3 style="margin-bottom:6px">🎂 Birthday corner</h3>
 ${todayB.length?`<p class="bdtoday">🎉 Happy birthday, ${todayB.map(b=>esc(b.name)).join(" & ")}!</p>`:""}
 <div class="calhd"><button type="button" class="sq ghost" data-act="bcmv" data-d="-1" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button type="button" class="sq ghost" data-act="bcmv" data-d="1" aria-label="Next month">›</button></div>
-<div class="cal" role="group" aria-label="${MONL[m]} ${y}">${["S","M","T","W","T","F","S"].map(x=>`<span class="cw">${x}</span>`).join("")}${cells}</div>
+<div class="bcal" role="group" aria-label="${MONL[m]} ${y}">${["S","M","T","W","T","F","S"].map(x=>`<span class="cw">${x}</span>`).join("")}${cells}</div>
 <div class="legend" style="margin-top:6px"><span>🎂 birthday</span><span><i style="background:var(--bad)"></i>holiday</span><span><i style="background:var(--warn)"></i>note due</span><span><i style="background:var(--info)"></i>intake / in-person</span></div>
 ${bcSel?`<div class="daybox"><b>${esc(fmt(bcSel,"long"))}</b>${selIt.length?`<ul>${selIt.map(x=>`<li>${ico[x.k]} ${esc(x.t)}</li>`).join("")}</ul>`:`<p class="small mut" style="margin:4px 0 0">Nothing on this day${[0,6].includes(pd(bcSel).getDay())?" (weekend)":""}.</p>`}</div>`:`<p class="small mut">Tap a day to see what's on it.</p>`}
 <h4 style="margin:14px 0 6px">Coming up</h4>${up.length?`<ul class="bdlist">${up.map(x=>{const d=pd(x.ds),we=d.getDay()===0||d.getDay()===6;return`<li><b>${esc(x.b.name)}</b> <span class="small mut">${esc(fmt(x.ds,"short"))} · ${x.n===0?"today":away(x.n)}${we?' · <span style="color:var(--warn)">weekend</span>':""}</span></li>`}).join("")}</ul>`:`<p class="small mut">No birthdays in the next 60 days.</p>`}
