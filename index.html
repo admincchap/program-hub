@@ -82,6 +82,23 @@ table .clip{max-width:22ch}
 .gsflash{outline:3px solid var(--acc);outline-offset:3px;border-radius:12px;transition:outline-color 1.4s}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:var(--on);font-size:22px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;z-index:40}#totop[hidden]{display:none}
 .cttab td,.cttab th{padding:4px;vertical-align:top}.cttab input,.cttab select{font-size:14px;min-height:38px;padding:4px 6px}.cttab input[type=date]{width:150px}select.ctbad{border-color:var(--bad)}
+header{position:relative;isolation:isolate}
+:root[data-season] header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--deco);background-size:180px 160px;opacity:.28;-webkit-mask-image:linear-gradient(to right,transparent 0,transparent 30%,#000 75%);mask-image:linear-gradient(to right,transparent 0,transparent 30%,#000 75%)}
+:root[data-season=xmas] header{background:linear-gradient(135deg,#7f1515,#9b1c1c 55%,#1f5c3a)}:root[data-season=winter] header{background:linear-gradient(135deg,#1f4a73,#2c5d8a 60%,#6e9cc4)}:root[data-season=valentine] header{background:linear-gradient(135deg,#8f2149,#b0305c 60%,#e07a9b)}:root[data-season=spring] header{background:linear-gradient(135deg,#2f6a3e,#3f7d4e 60%,#8fbf6a)}:root[data-season=summer] header{background:linear-gradient(135deg,#0b6573,#0f7c8c 55%,#f0a23a)}:root[data-season=canada] header{background:linear-gradient(135deg,#a50d25,#c8102e)}:root[data-season=fall] header{background:linear-gradient(135deg,#7d3a12,#a4501c 60%,#c98a2b)}:root[data-season=halloween] header{background:linear-gradient(135deg,#2e1446,#5b2a86 60%,#e07a1a)}
+:root[data-snow] header::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 90px 80px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 150px 20px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 140px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 170px 110px,#fff 50%,transparent 51%);background-size:200px 180px;opacity:.7;animation:snow 14s linear infinite}
+@keyframes snow{from{background-position:0 0}to{background-position:40px 180px}}
+@media (prefers-reduced-motion:reduce){:root[data-snow] header::after{animation:none}}
+.notesgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start}.ncorner{position:sticky;top:12px}
+@media(max-width:900px){.notesgrid{grid-template-columns:minmax(0,1fr)}.ncorner{position:static;order:-1}}
+.cornerwrap{border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:4px 14px 14px}.cornersum{cursor:pointer;font-weight:800;padding:10px 0;list-style:none}.cornerwrap[open]>.cornersum{display:none}
+@media(max-width:900px){.cornerwrap[open]>.cornersum{display:block}.corner>h3{display:none}}
+.corner h4{font-size:15px}.calhd{display:flex;align-items:center;justify-content:space-between;margin:4px 0 6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cw{text-align:center;font-size:12px;font-weight:700;color:var(--mut)}
+.cd{min-height:44px;padding:2px;border:1px solid transparent;border-radius:8px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-weight:600;font-size:13px;gap:0}.cd.empty{background:transparent}
+.cd.we{background:color-mix(in srgb,var(--bg) 70%,var(--line))}.cd.hol .dn{color:var(--bad)}.cd.today{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.cd.sel{background:var(--acc);color:var(--on)}.cd.sel .dn{color:var(--on)}
+.dots{display:flex;gap:2px;align-items:center;min-height:14px;font-size:11px;line-height:1}.dot{display:inline-block;width:6px;height:6px;border-radius:50%}.dot.n{background:var(--warn)}.dot.s{background:var(--info)}
+.daybox{background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px}.daybox ul,.bdlist{margin:4px 0 0;padding-left:0;list-style:none;font-size:14px}.bdlist li{padding:4px 0;border-bottom:1px solid var(--line)}
+.bdtoday{background:var(--fill);border-radius:10px;padding:8px 10px;font-weight:700}
 .chk{margin:0;font-weight:400;display:inline-flex;gap:6px;align-items:center;font-size:15px}.chk input{width:18px;height:18px}
 .hlset{display:inline-flex;gap:3px;align-items:center;margin:0 4px}.tools .hl{width:28px;min-width:28px;min-height:28px;height:28px;padding:0;border:1.5px solid var(--line);border-radius:7px}.tools .tc{background:var(--bg);font-weight:800;font-size:16px;text-decoration:underline;text-decoration-thickness:3px}.tools .hl0{background:var(--bg);color:var(--mut);font-size:14px}
 .who{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;font-size:13px;font-weight:800;letter-spacing:.02em}
@@ -260,7 +277,7 @@ function htmlToText(h){const d=document.createElement("div");d.innerHTML=String(
 
 /* ---------- storage ---------- */
 const LS="programhub-v2";const FB_ON=!!(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey);let auth=null,fs=null,user=null,unsub=null;let doc=null,writing=Promise.resolve(),saveT=null;
-function normalize(d){d=d&&typeof d==="object"?d:{};d.programs=Array.isArray(d.programs)?d.programs:[];d.admin=Array.isArray(d.admin)?d.admin:[];d.faqs=Array.isArray(d.faqs)?d.faqs:[];d.dateStyle=d.dateStyle||"long";d.settings=d.settings||{};d.notes=Array.isArray(d.notes)?d.notes:[];d.tally=Array.isArray(d.tally)?d.tally:[];{d.inv=d.inv&&typeof d.inv==="object"?d.inv:{};const V=d.inv;["items","suppliers","counts","orders","deliveries"].forEach(k=>V[k]=Array.isArray(V[k])?V[k]:[]);V.photos=V.photos&&typeof V.photos==="object"?V.photos:{};V.settings=Object.assign({cc:"",subject:"Lab supply order – [Date]",body:INV_BODY,hst:13,org:"",remind:true,countEvery:30,nextNo:1},V.settings||{});V.items.forEach(it=>{it.tags=Array.isArray(it.tags)?it.tags:[]})}d.inqWeeks=d.inqWeeks&&typeof d.inqWeeks==="object"?d.inqWeeks:{};
+function normalize(d){d=d&&typeof d==="object"?d:{};d.programs=Array.isArray(d.programs)?d.programs:[];d.admin=Array.isArray(d.admin)?d.admin:[];d.faqs=Array.isArray(d.faqs)?d.faqs:[];d.dateStyle=d.dateStyle||"long";d.settings=d.settings||{};d.notes=Array.isArray(d.notes)?d.notes:[];d.tally=Array.isArray(d.tally)?d.tally:[];d.birthdays=Array.isArray(d.birthdays)?d.birthdays:[];{d.inv=d.inv&&typeof d.inv==="object"?d.inv:{};const V=d.inv;["items","suppliers","counts","orders","deliveries"].forEach(k=>V[k]=Array.isArray(V[k])?V[k]:[]);V.photos=V.photos&&typeof V.photos==="object"?V.photos:{};V.settings=Object.assign({cc:"",subject:"Lab supply order – [Date]",body:INV_BODY,hst:13,org:"",remind:true,countEvery:30,nextNo:1},V.settings||{});V.items.forEach(it=>{it.tags=Array.isArray(it.tags)?it.tags:[]})}d.inqWeeks=d.inqWeeks&&typeof d.inqWeeks==="object"?d.inqWeeks:{};
   d.settings.groups=Array.isArray(d.settings.groups)?d.settings.groups.filter(g=>/^pg-[a-z0-9]+$/.test(g)):[];
   d.programs.forEach(p=>{if(!(p.group==="programs"||d.settings.groups.includes(p.group)))p.group="programs"});
   const VIEWS=allViews(d);const ord=Array.isArray(d.settings.tabs)?d.settings.tabs.filter(v=>VIEWS.includes(v)):[];VIEWS.forEach(v=>{if(ord.includes(v))return;const b=ord.indexOf("backup");if(v!=="backup"&&b>-1)ord.splice(b,0,v);else ord.push(v)});d.settings.tabs=ord;
@@ -388,7 +405,7 @@ function iconUrl(){if(/^data:image\//.test(data.settings.icon||""))return data.s
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${c}"/><text x="32" y="${t.length>2?40:42}" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${t.length>2?20:28}" fill="${ink}" text-anchor="middle">${t}</text></svg>`;
   return"data:image/svg+xml,"+encodeURIComponent(svg)}
 function applyIcon(){const u=iconUrl();$("fav").href=u;$("fav2").href=u;const prev=$("iconprev");if(prev)prev.src=u}
-function applyTheme(){applyIcon();const c=/^#[\da-f]{6}$/i.test(data.settings.color||"")?data.settings.color:"#800000";const r=document.documentElement.style;r.setProperty("--c",c);r.setProperty("--headink",lum(c)>.4?"#16161a":"#fff");
+function applyTheme(){applyIcon();const c=/^#[\da-f]{6}$/i.test(data.settings.color||"")?data.settings.color:"#800000";const r=document.documentElement.style;r.setProperty("--c",c);r.setProperty("--headink",lum(c)>.4?"#16161a":"#fff");applySeason();
   $("hubname").textContent=data.settings.name||"Program Hub";document.title=data.settings.name||"Program Hub";
   $("hubsub").textContent=data.settings.tagline||"Intakes, enrolments, spreadsheets, email drafts and FAQs for every program."}
 
@@ -490,7 +507,7 @@ function vOverview(){
   let h=`<h2>${esc(nm("overview"))}</h2><div class="stats">
 <div class="stat good"><b>${enr}${tgt?` <small class="mut" style="font-size:.5em">of ${tgt}</small>`:""}</b><span>students enrolled in upcoming intakes</span></div>
 <div class="stat info"><b>${nxt?esc(fmt(nxt.start,"short")):"None"}</b><span>${nxt?"next start: "+esc(short(nxt.p)):"no upcoming start dates"}</span></div></div>`;
-  h+=invOverview()+`<div class="ov"><div><h3>Upcoming dates <span class="small mut" style="font-weight:400">${up.length} found</span></h3>${filters}`;
+  h+=(()=>{const ti=iso(today());const tb=data.birthdays.filter(b=>bdDate(b,today().getFullYear())===ti);return tb.length?`<a href="#notes" class="banner bdtoday" style="display:block;text-decoration:none;color:var(--ink);margin-top:12px">🎂 Today is ${tb.map(b=>esc(b.name)).join(" & ")}'s birthday! 🎉</a>`:""})()+invOverview()+`<div class="ov"><div><h3>Upcoming dates <span class="small mut" style="font-weight:400">${up.length} found</span></h3>${filters}`;
   h+=up.length?`<ul class="dates">`+(()=>{let k=0;return up.filter(x=>x.note||k++<+o.limit)})().map(x=>{const d=pd(x.d.date),n=days(x.d.date);
     if(x.note){const pn=short(data.programs.find(p=>p.id===x.note.prog));return`<li><div class="cal" style="background:var(--fill)"><small>${d.toLocaleDateString("en-CA",{month:"short"})}</small><b>${d.getDate()}</b></div><div><div class="what"><span class="pill">Due</span> ${esc(x.note.text.split("\n")[0].slice(0,120))} <span class="soon"${n<0?' style="color:var(--bad)"':""}>${n<0?"overdue":away(n)}</span></div><div class="sub">${x.note.by?"Note by "+esc(x.note.by):"My note"}${pn?" · "+esc(pn):""} · ${esc(fmt(x.d.date,"nodow"))} · <a href="#notes">open notes</a></div></div></li>`}
     return`<li><div class="cal"><small>${d.toLocaleDateString("en-CA",{month:"short"})}</small><b>${d.getDate()}</b></div><div><div class="what">${esc(x.d.label)} <span class="soon">${away(n)}</span></div><div class="sub"><span class="clip" title="${esc(x.p.name)}">${esc(ovName(x.p))}</span> · ${esc(x.i.name)} · ${esc(fmt(x.d.date,"nodow"))}</div></div></li>`}).join("")+`</ul>`+(up.filter(x=>!x.note).length>+o.limit?`<p class="hint">Showing ${o.limit} of ${up.filter(x=>!x.note).length} dates, plus all notes. Change "Show" to see more.</p>`:""):`<p class="empty">No dates match these filters.</p>`;
@@ -629,7 +646,8 @@ function bulkForm(){
 }
 
 /* ---------- notes ---------- */
-function vNotes(){
+function vNotes(){const main=vNotesMain();const open=window.innerWidth>900;return`<div class="notesgrid"><div class="nmain">${main}</div><aside class="ncorner"><details class="cornerwrap"${open||bcSel||String(ui.edit||"").startsWith("bd:")?" open":""}><summary class="cornersum">🎂 Birthday corner and calendar</summary>${birthdayCorner()}</details></aside></div>`}
+function vNotesMain(){
   const list=data.notes.filter(n=>ui.showDone||!n.done).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(a.date||"9").localeCompare(b.date||"9")||(b.created||0)-(a.created||0));
   const doneCount=data.notes.filter(n=>n.done).length;
   let h=`<h2>${esc(nm("notes"))}</h2><p class="mut">Reminders and to-dos. Add your initials so everyone can see who wrote each note. A due date is when the task needs to be done; tick "Show in Overview" to list it with the upcoming dates.</p>`;
@@ -675,6 +693,7 @@ ${isUserAcct(user.email)?`<p class="hint">You signed in with a username, so keep
 <section class="box" style="${mode==="cloud"?"":"margin-top:12px;border:0;padding:0"}"><h3>Make it yours</h3>
 <form data-form="settings"><div class="grid2"><div><label for="st-n">Hub name</label><input id="st-n" name="name" value="${esc(data.settings.name||"")}" placeholder="Program Hub"></div><div><label for="st-t">Line under the name</label><input id="st-t" name="tagline" value="${esc(data.settings.tagline||"")}" placeholder="Intakes, enrolments, spreadsheets, email drafts and FAQs for every program."></div></div>
 <label>Colour</label><div class="swatches">${THEMES.map(([n,v])=>`<button type="button" class="sw" style="background:${v}" data-act="color" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${v.toLowerCase()===c.toLowerCase()}"></button>`).join("")}<span class="row"><input type="color" id="st-c" value="${esc(c)}" aria-label="Pick any colour"><span class="small mut">or pick any colour</span></span></div>
+<label for="st-season">Seasonal theme</label><div class="row" style="align-items:center"><select id="st-season" style="width:auto"><option value="auto"${(data.settings.season||"auto")==="auto"?" selected":""}>Change with the seasons (automatic)</option><option value="off"${data.settings.season==="off"?" selected":""}>Off: use my colour</option>${Object.entries(SEASONS).map(([k,v])=>`<option value="${k}"${data.settings.season===k?" selected":""}>${v[0]} ${[...v[2]][0]}</option>`).join("")}</select><span class="small mut">${curSeason()?`Showing now: ${SEASONS[curSeason()][0]}. While a theme is on, it uses its own colour.`:"Using your colour."}</span></div>
 <label>Browser tab icon</label><div class="row" style="align-items:center;gap:14px"><img id="iconprev" src="${iconUrl()}" alt="Current tab icon" width="56" height="56" style="border-radius:12px;border:1.5px solid var(--line);background:var(--panel);object-fit:cover">
 <div style="flex:1 1 260px"><label for="st-it" style="margin-top:0">Letters on the icon</label><input id="st-it" name="iconText" maxlength="3" value="${esc(data.settings.iconText||"")}" placeholder="${esc(initials(data.settings.name))} (from your hub name)" style="max-width:240px"></div></div>
 <div class="row" style="margin-top:8px"><label class="btn" for="st-iu" style="margin:0;cursor:pointer">Upload your own image</label><input type="file" id="st-iu" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0">${/^data:image\//.test(data.settings.icon||"")?`<button type="button" class="ghost" data-act="iconclear">Use letters instead</button>`:""}<span class="small mut">A square logo or picture works best. It's shrunk to icon size.</span></div>
@@ -1077,6 +1096,7 @@ function extChange0(t){
   return false}
 function extAct(a,b){const y=window.scrollY;const r=extAct0(a,b);if(r&&a!=="snapxl")requestAnimationFrame(()=>window.scrollTo(0,y));return r}
 function extAct0(a,b){
+  if(bcAct(a,b))return true;
   if(ctAct(a,b))return true;
   if(invAct(a,b))return true;
   if(a==="ivall"){intakeView="all";render();return true}
@@ -1093,7 +1113,7 @@ function extAct0(a,b){
   if(a==="edtally"){reset();ui.edit="t"+b.dataset.id;render();return true}
   if(a==="deltally"){data.tally=data.tally.filter(t=>t.id!==b.dataset.id);reset();save(true);render();toast("Deleted");return true}
   return false}
-function extForm(f){if(invForm(f))return true;const k=f.dataset.form;if(k!=="tally"&&k!=="tallyimp")return false;if(readOnly)return true;const v=n=>(f.elements[n]&&f.elements[n].value||"").trim();
+function extForm(f){if(bdForm(f))return true;if(invForm(f))return true;const k=f.dataset.form;if(k!=="tally"&&k!=="tallyimp")return false;if(readOnly)return true;const v=n=>(f.elements[n]&&f.elements[n].value||"").trim();
   if(k==="tally"){const name=v("prog");const p=data.programs.find(x=>codeName(x)===name||x.name===name)||matchProg(name);
     const body={pid:p?p.id:"",name:p?p.name:name,year:+v("year")||snapY,month:+v("month")||1,intake:v("intake"),dates:v("dates"),n:+v("n")||0,kind:f.elements.distant.checked?"distant":"regular",funded:v("funded"),src:"hand"};
     if(f.dataset.id)Object.assign(data.tally.find(t=>t.id===f.dataset.id)||{},body);else data.tally.push(Object.assign({id:uid()},body));snapY=body.year;reset();save(true);render();toast("Saved");return true}
@@ -1312,6 +1332,7 @@ async function invXL(){try{await loadXL()}catch(e){toast("Couldn't load the Exce
 
 /* ---------- inventory events ---------- */
 function invChange(t){
+  if(t.id==="st-season"){data.settings.season=t.value;save(true);applyTheme();render();toast(t.value==="off"?"Seasonal theme off":"Theme updated");return true}
   if(t.dataset&&t.dataset.pcttog!=null){t.form.classList.toggle("pctOn",t.checked);return true}
   if(t.id==="inv-tag"){invTag=t.value;render();return true}if(t.id==="inv-low"){invLow=t.checked;render();return true}if(t.id==="inv-arch"){invArch=t.checked;render();return true}
   if(t.id==="io-open"){invOpenOnly=t.checked;render();return true}if(t.id==="rp-year"){rpYear=+t.value;render();return true}if(t.id==="rp-tag"){rpTag=t.value;render();return true}
@@ -1467,6 +1488,56 @@ function ctAct(a,b){if(!/^ct/.test(a))return false;if(readOnly)return true;ctIni
   if(a==="ctpaste"){ctPaste();return true}
   if(a==="ctimport"){ctImport();return true}
   return false}
+
+/* ---------- seasonal themes ---------- */
+const SEASONS={xmas:["Christmas","#9b1c1c","🎄❄️🎁⭐",1],winter:["Winter","#2c5d8a","❄️☃️❄️",1],valentine:["Valentine's","#b0305c","💗💌💗",0],spring:["Spring","#3f7d4e","🌸🌷🌱",0],summer:["Summer","#0f7c8c","☀️🌊🍉🌴",0],canada:["Canada Day","#c8102e","🍁🎆🍁",0],fall:["Fall","#a4501c","🍂🍁🍂",0],halloween:["Halloween","#5b2a86","🎃🦇👻",0]};
+function autoSeason(d){const m=d.getMonth()+1,day=d.getDate();if(m===12)return"xmas";if(m===2&&day<=14)return"valentine";if(m<=2)return"winter";if(m<=5)return"spring";if((m===6&&day>=28)||(m===7&&day<=2))return"canada";if(m<=8)return"summer";if(m===10&&day>=15)return"halloween";return"fall"}
+function curSeason(){const s=data.settings.season||"auto";if(s==="off")return null;if(s==="auto")return autoSeason(today());return SEASONS[s]?s:null}
+function decoUrl(em){const E=[...em].filter(ch=>ch.trim()&&ch!=="️");const pos=[[18,30],[110,22],[62,78],[150,96],[30,118],[96,140]];
+  const t=pos.map((p,i)=>`<text x='${p[0]}' y='${p[1]}' font-size='${i%2?22:28}' transform='rotate(${(i*23)%40-20} ${p[0]} ${p[1]})'>${E[i%E.length]}</text>`).join("");
+  return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='180' height='160'>${t}</svg>`)}")`}
+function applySeason(){const k=curSeason(),r=document.documentElement;if(!k){r.removeAttribute("data-season");r.style.removeProperty("--deco");return null}const S=SEASONS[k];
+  r.dataset.season=k;r.style.setProperty("--deco",decoUrl(S[2]));r.style.setProperty("--c",S[1]);r.style.setProperty("--headink","#fff");r.toggleAttribute("data-snow",!!S[3]);return k}
+
+/* ---------- birthday corner ---------- */
+let bcY=null,bcM=null,bcSel="";
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function nthMon(y,m,n){const d=new Date(y,m,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);d.setDate(d.getDate()+7*(n-1));return d}
+function holidays(y){const L=[[new Date(y,0,1),"New Year's Day"],[nthMon(y,1,3),"Family Day"],[(()=>{const e=easter(y);e.setDate(e.getDate()-2);return e})(),"Good Friday"],[(()=>{const d=new Date(y,4,24);while(d.getDay()!==1)d.setDate(d.getDate()-1);return d})(),"Victoria Day"],[new Date(y,6,1),"Canada Day"],[nthMon(y,7,1),"Civic Holiday"],[nthMon(y,8,1),"Labour Day"],[nthMon(y,9,2),"Thanksgiving"],[new Date(y,11,25),"Christmas Day"],[new Date(y,11,26),"Boxing Day"]];return L.map(([d,n])=>({date:iso(d),name:n}))}
+const bdDate=(b,y)=>{let d=+b.d;if(+b.m===2&&d===29&&!(y%4===0&&(y%100!==0||y%400===0)))d=28;return iso(new Date(y,+b.m-1,d))};
+function calItems(y,m){const out={};const add=(dt,o)=>{if(dt&&+dt.slice(0,4)===y&&+dt.slice(5,7)===m+1)(out[dt]=out[dt]||[]).push(o)};
+  holidays(y).forEach(h=>add(h.date,{k:"hol",t:h.name}));data.birthdays.forEach(b=>add(bdDate(b,y),{k:"bd",t:b.name+"'s birthday"}));
+  data.notes.forEach(n=>{if(!n.done&&pd(n.date))add(n.date,{k:"note",t:n.text.split("\n")[0].slice(0,60)})});
+  data.programs.forEach(p=>p.intakes.forEach(i=>(i.dates||[]).forEach(d=>{if(!pd(d.date))return;if(/^\s*start/i.test(d.label))add(d.date,{k:"int",t:ovName(p)+" "+i.name+" starts"});else if(/^\s*in[\s-]*person/i.test(d.label))add(d.date,{k:"ip",t:ovName(p)+" in-person ("+i.name+")"})})));
+  return out}
+function birthdayCorner(){const t=today();if(bcY==null){bcY=t.getFullYear();bcM=t.getMonth()}const y=bcY,m=bcM;const items=calItems(y,m);const ed=!readOnly;
+  const first=new Date(y,m,1),start=first.getDay(),nd=new Date(y,m+1,0).getDate();const ti=iso(t);
+  let cells="";for(let k=0;k<start;k++)cells+=`<span class="cd empty"></span>`;
+  for(let d=1;d<=nd;d++){const ds=iso(new Date(y,m,d));const it=items[ds]||[];const dow=new Date(y,m,d).getDay();
+    cells+=`<button type="button" class="cd${ds===ti?" today":""}${ds===bcSel?" sel":""}${dow===0||dow===6?" we":""}${it.some(x=>x.k==="hol")?" hol":""}" data-act="bcday" data-v="${ds}" aria-label="${esc(fmt(ds,"nodow"))}${it.length?": "+esc(it.map(x=>x.t).join(", ")):""}"><span class="dn">${d}</span><span class="dots">${it.some(x=>x.k==="bd")?"🎂":""}${it.some(x=>x.k==="note")?'<i class="dot n"></i>':""}${it.some(x=>x.k==="int"||x.k==="ip")?'<i class="dot s"></i>':""}</span></button>`}
+  const todayB=data.birthdays.filter(b=>bdDate(b,t.getFullYear())===ti);
+  const up=data.birthdays.map(b=>{let ds=bdDate(b,t.getFullYear());if(ds<ti)ds=bdDate(b,t.getFullYear()+1);return{b,ds,n:days(ds)}}).filter(x=>x.n>=0&&x.n<=60).sort((a,b)=>a.n-b.n);
+  const selIt=bcSel?(calItems(+bcSel.slice(0,4),+bcSel.slice(5,7)-1)[bcSel]||[]):[];
+  const ico={bd:"🎂",hol:"🎌",note:"📝",int:"🎓",ip:"🏫"};
+  const bf=b=>`<form class="form" data-form="bday" data-id="${b.id||""}" style="margin-top:8px"><label for="bd-n">Name</label><input id="bd-n" name="name" required value="${esc(b.name||"")}"><div class="grid2"><div><label for="bd-m">Month</label><select id="bd-m" name="m">${MONL.map((x,k)=>`<option value="${k+1}"${+b.m===k+1?" selected":""}>${x}</option>`).join("")}</select></div><div><label for="bd-d">Day</label><input id="bd-d" name="d" type="number" min="1" max="31" required value="${esc(b.d||"")}"></div></div><div class="row end" style="margin-top:10px">${b.id?(ui.confirm==="bx"+b.id?`<button type="button" class="danger" data-act="bddel" data-id="${b.id}">Delete</button>`:`<button type="button" class="ghost" data-act="ask" data-w="bx${b.id}">Delete</button>`):""}<span style="flex:1"></span><button type="button" class="ghost" data-act="cancel">Cancel</button><button class="pri">Save</button></div></form>`;
+  const all=data.birthdays.slice().sort((a,b)=>(+a.m-+b.m)||(+a.d-+b.d));
+  return`<div class="corner"><h3 style="margin-bottom:6px">🎂 Birthday corner</h3>
+${todayB.length?`<p class="bdtoday">🎉 Happy birthday, ${todayB.map(b=>esc(b.name)).join(" & ")}!</p>`:""}
+<div class="calhd"><button type="button" class="sq ghost" data-act="bcmv" data-d="-1" aria-label="Previous month">‹</button><b>${MONL[m]} ${y}</b><button type="button" class="sq ghost" data-act="bcmv" data-d="1" aria-label="Next month">›</button></div>
+<div class="cal" role="group" aria-label="${MONL[m]} ${y}">${["S","M","T","W","T","F","S"].map(x=>`<span class="cw">${x}</span>`).join("")}${cells}</div>
+<div class="legend" style="margin-top:6px"><span>🎂 birthday</span><span><i style="background:var(--bad)"></i>holiday</span><span><i style="background:var(--warn)"></i>note due</span><span><i style="background:var(--info)"></i>intake / in-person</span></div>
+${bcSel?`<div class="daybox"><b>${esc(fmt(bcSel,"long"))}</b>${selIt.length?`<ul>${selIt.map(x=>`<li>${ico[x.k]} ${esc(x.t)}</li>`).join("")}</ul>`:`<p class="small mut" style="margin:4px 0 0">Nothing on this day${[0,6].includes(pd(bcSel).getDay())?" (weekend)":""}.</p>`}</div>`:`<p class="small mut">Tap a day to see what's on it.</p>`}
+<h4 style="margin:14px 0 6px">Coming up</h4>${up.length?`<ul class="bdlist">${up.map(x=>{const d=pd(x.ds),we=d.getDay()===0||d.getDay()===6;return`<li><b>${esc(x.b.name)}</b> <span class="small mut">${esc(fmt(x.ds,"short"))} · ${x.n===0?"today":away(x.n)}${we?' · <span style="color:var(--warn)">weekend</span>':""}</span></li>`}).join("")}</ul>`:`<p class="small mut">No birthdays in the next 60 days.</p>`}
+${ed?(ui.edit==="bd:new"?bf({m:t.getMonth()+1}):`<button type="button" data-act="bdnew" style="margin-top:8px">+ Add birthday</button>`):""}
+${all.length?`<details style="margin-top:10px"${String(ui.edit||"").startsWith("bd:")&&ui.edit!=="bd:new"?" open":""}><summary class="small" style="cursor:pointer;font-weight:600">All birthdays (${all.length})</summary><ul class="bdlist">${all.map(b=>ui.edit==="bd:"+b.id?`<li>${bf(b)}</li>`:`<li class="row" style="gap:6px"><span style="flex:1"><b>${esc(b.name)}</b> <span class="small mut">${MONL[+b.m-1].slice(0,3)} ${+b.d}</span></span>${ed?`<button type="button" class="ghost" data-act="bdedit" data-id="${b.id}" style="min-height:34px">Edit</button>`:""}</li>`).join("")}</ul></details>`:""}
+</div>`}
+function bcAct(a,b){if(a==="bcmv"){bcM+= +b.dataset.d;if(bcM<0){bcM=11;bcY--}if(bcM>11){bcM=0;bcY++}render();return true}
+  if(a==="bcday"){bcSel=bcSel===b.dataset.v?"":b.dataset.v;render();return true}
+  if(readOnly)return false;if(a==="bdnew"){reset();ui.edit="bd:new";render();$("bd-n")?.focus();return true}if(a==="bdedit"){reset();ui.edit="bd:"+b.dataset.id;render();return true}
+  if(a==="bddel"){data.birthdays=data.birthdays.filter(x=>x.id!==b.dataset.id);reset();save(true);render();return true}return false}
+function bdForm(f){if(f.dataset.form!=="bday")return false;if(readOnly)return true;const name=f.elements.name.value.trim(),m=+f.elements.m.value,d=+f.elements.d.value;const mx=new Date(2024,m,0).getDate();
+  if(!name||!(d>=1&&d<=mx)){toast(`Enter a name and a day between 1 and ${mx}.`);return true}
+  if(f.dataset.id)Object.assign(data.birthdays.find(x=>x.id===f.dataset.id)||{},{name,m,d});else data.birthdays.push({id:uid(),name,m,d});reset();save(true);render();toast("Birthday saved");return true}
 
 document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest(".drop"))e.preventDefault()});
 document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest(".drop");if(!z)return;e.preventDefault();const f=e.dataTransfer.files[0];if(!f)return;const inp=z.querySelector("input[type=file]");try{const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.dispatchEvent(new Event("change",{bubbles:true}))}catch(x){}});
