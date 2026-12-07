@@ -81,6 +81,7 @@ table .clip{max-width:22ch}
 .gsec{font-size:12px;font-weight:800;text-transform:none;color:var(--mut);padding:10px 10px 4px}.gitem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:8px 10px;min-height:44px;color:var(--ink);font-weight:600}.gitem:hover,.gitem:focus{background:var(--panel)}.gsn{font-weight:400;font-size:13px;color:var(--mut)}.gitem mark{background:var(--fill);color:inherit}
 .gsflash{outline:3px solid var(--acc);outline-offset:3px;border-radius:12px;transition:outline-color 1.4s}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:var(--on);font-size:22px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;z-index:40}#totop[hidden]{display:none}
+.cttab td,.cttab th{padding:4px;vertical-align:top}.cttab input,.cttab select{font-size:14px;min-height:38px;padding:4px 6px}.cttab input[type=date]{width:150px}select.ctbad{border-color:var(--bad)}
 .chk{margin:0;font-weight:400;display:inline-flex;gap:6px;align-items:center;font-size:15px}.chk input{width:18px;height:18px}
 .hlset{display:inline-flex;gap:3px;align-items:center;margin:0 4px}.tools .hl{width:28px;min-width:28px;min-height:28px;height:28px;padding:0;border:1.5px solid var(--line);border-radius:7px}.tools .tc{background:var(--bg);font-weight:800;font-size:16px;text-decoration:underline;text-decoration-thickness:3px}.tools .hl0{background:var(--bg);color:var(--mut);font-size:14px}
 .who{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;font-size:13px;font-weight:800;letter-spacing:.02em}
@@ -686,14 +687,8 @@ ${isUserAcct(user.email)?`<p class="hint">You signed in with a username, so keep
 <section class="box"><h3>Arrange and rename tabs</h3><p class="mut" style="margin-top:-6px">Type a new name for any tab (leave it blank to keep the original), move tabs up or down, and untick any you don't use. The first tab is the one that opens when you visit.</p>
 <ol style="list-style:none;padding:0;margin:0;display:grid;gap:6px;max-width:520px">${data.settings.tabs.map((v,k,arr)=>`<li class="row" style="border:1.5px solid var(--line);border-radius:10px;padding:4px 6px 4px 12px;flex-wrap:nowrap"><input type="checkbox" data-tabshow="${v}" ${data.settings.hidden.includes(v)?"":"checked"} ${v==="backup"?"disabled":""} style="width:20px;height:20px;flex:none" aria-label="Show ${esc(nm(v))} tab"><input data-tabname="${v}" value="${esc((data.settings.tabNames||{})[v]||"")}" placeholder="${NAMES[v]}" aria-label="Name for the ${NAMES[v]} tab" style="flex:1;width:auto"><button type="button" class="sq ghost" data-act="tabmv" data-v="${v}" data-d="-1" aria-label="Move ${esc(nm(v))} up" ${k===0?"disabled":""}>↑</button><button type="button" class="sq ghost" data-act="tabmv" data-v="${v}" data-d="1" aria-label="Move ${esc(nm(v))} down" ${k===arr.length-1?"disabled":""}>↓</button></li>`).join("")}</ol>
 <p class="hint">The ${esc(nm("backup"))} tab always stays visible so you can't lock yourself out.</p></section>
-<section class="box"><h3>Paste your academic calendar</h3>
-<p>Copy the rows from Excel, including the header row, and paste them below. The first column is the program and the second is the intake name. Every other column with dates becomes a date for that intake, named after its column header. Columns named <b>Target</b> or <b>Enrolled</b> fill in the numbers. If an intake with the same name already exists, its dates are updated.</p>
-<div class="body" style="max-height:none;white-space:pre;overflow-x:auto;font-size:13px">Program	Intake	Start date	End date	Orientation	Application deadline	Target
-Personal Support Worker	January 2027	2027-01-11	2027-08-27	2027-01-07	2026-12-11	30</div>
-<p class="small mut" style="margin-top:-4px">Example only. Use your real calendar.</p>
-<label for="imp">Paste here</label><textarea id="imp" placeholder="Paste rows from Excel"></textarea>
-<div class="row" style="margin-top:10px">${data.settings.groups.length?`<label for="imptab" style="margin:0">Add new programs to</label><select id="imptab" style="width:auto">${["programs",...data.settings.groups].map(g=>`<option value="${g}">${esc(nm(g))}</option>`).join("")}</select>`:""}<label for="dorder" style="margin:0">Dates like 03/04/2027 mean</label><select id="dorder" style="width:auto"><option value="mdy">March 4 (MM/DD/YYYY)</option><option value="dmy">3 April (DD/MM/YYYY)</option></select><button class="pri" data-act="import" ${readOnly?"disabled":""}>Import calendar</button></div>
-<p id="impmsg" class="hint"></p></section>
+<section class="box"><h3>Import your academic calendar</h3>
+${calTable()}</section>
 <section class="box"><h3>Back up everything</h3><p>Saves all your programs, intakes, links, drafts, FAQs and settings as one file. Keep a copy on OneDrive. You can also use it to move your hub to another computer.</p>
 <div class="row"><button class="pri" data-act="export">Download backup</button><button data-act="copyjson">Copy backup text</button></div></section>
 <section class="box"><h3>Restore from a backup</h3><p>This replaces everything in this hub with the backup.</p>
@@ -1082,6 +1077,7 @@ function extChange0(t){
   return false}
 function extAct(a,b){const y=window.scrollY;const r=extAct0(a,b);if(r&&a!=="snapxl")requestAnimationFrame(()=>window.scrollTo(0,y));return r}
 function extAct0(a,b){
+  if(ctAct(a,b))return true;
   if(invAct(a,b))return true;
   if(a==="ivall"){intakeView="all";render();return true}
   if(a==="settab"){setTab=b.dataset.v;render();return true}
@@ -1421,6 +1417,56 @@ document.addEventListener("keydown",e=>{if(e.target.id==="gsearch"){if(e.key==="
   else if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!e.target.isContentEditable){const g=$("gsearch");if(g){e.preventDefault();g.focus()}}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gs]");if(b){gsGo(gsList[+b.dataset.gs]);return}const box=$("gres");if(box&&!box.hidden&&!e.target.closest(".gs"))box.hidden=true},true);
 document.addEventListener("focusin",e=>{if(e.target.id==="gsearch"&&e.target.value.trim().length>=2)gsRender()});
+
+/* ---------- calendar import table ---------- */
+const CT_DEF=["Start Date","End Date","Online 1","Online 2","Online 3","Online 4","Online 5","Online 6","In-Person 1","In-Person 2","CPT Exam"];
+let calT=null,ctMsg="";
+const ctNew=()=>({prog:"",newName:"",intake:"",vals:{},target:"",enrolled:""});
+function ctInit(){if(!calT)calT={cols:CT_DEF.slice(),rows:[ctNew(),ctNew(),ctNew()]}}
+function ctStatus(r){if(!r.prog&&!r.newName)return["Choose a program","bad"];const p=r.prog&&data.programs.find(x=>x.id===r.prog);if(!r.intake.trim())return["Add an intake name","warn"];
+  if(!p)return r._typing?["New program","info"]:["New program? Check the name","warn"];return p.intakes.some(i=>i.name.trim().toLowerCase()===r.intake.trim().toLowerCase())?["Updates this intake","good"]:["New intake","info"]}
+function calTable(){ctInit();const ps=data.programs.slice().sort((a,b)=>natCmp(codeName(a),codeName(b)));const ro=readOnly?" disabled":"";
+  const rowsHtml=calT.rows.map((r,i)=>{const p=r.prog&&data.programs.find(x=>x.id===r.prog);const[st,sc]=ctStatus(r);
+    return`<tr><td><select data-ct="prog" data-i="${i}" aria-label="Program, row ${i+1}" style="min-width:200px"${!r.prog&&!r.newName?' class="ctbad"':""}${ro}><option value="">Choose program…</option>${ps.map(x=>`<option value="${x.id}"${x.id===r.prog?" selected":""}>${esc(codeName(x))}</option>`).join("")}${r.newName?`<option value="__name" selected>New: ${esc(r.newName)}</option>`:""}<option value="__new">+ New program…</option></select>${r._typing?`<input data-ct="newName" data-i="${i}" id="ctn-${i}" value="${esc(r.newName)}" placeholder="New program name" style="margin-top:4px">`:""}</td>
+<td><input data-ct="intake" data-i="${i}" value="${esc(r.intake)}" list="ctl-${i}" placeholder="e.g. Intake #1" aria-label="Intake, row ${i+1}" style="min-width:120px"${ro}>${p?`<datalist id="ctl-${i}">${p.intakes.map(x=>`<option value="${esc(x.name)}">`).join("")}</datalist>`:""}</td>
+${calT.cols.map((c,k)=>`<td><input type="date" data-ct="v" data-i="${i}" data-k="${k}" value="${esc(r.vals[c]||"")}" aria-label="${esc(c)}, row ${i+1}"${ro}></td>`).join("")}
+<td><input type="number" min="0" data-ct="target" data-i="${i}" value="${esc(r.target)}" style="width:72px" aria-label="Target, row ${i+1}"${ro}></td><td><input type="number" min="0" data-ct="enrolled" data-i="${i}" value="${esc(r.enrolled)}" style="width:72px" aria-label="Enrolled, row ${i+1}"${ro}></td>
+<td><span class="pill ${sc}" id="cts-${i}">${st}</span></td><td><button type="button" class="sq ghost" data-act="ctdelrow" data-i="${i}" aria-label="Remove row ${i+1}"${ro}>×</button></td></tr>`}).join("");
+  return`<p>Fill in one row per intake. Pick the program from the list so dates always land in the right place. An intake with the same name as an existing one gets its dates updated; a new name adds a new intake. Leave dates blank if they don't apply.</p>
+<div style="overflow-x:auto;margin-top:8px"><table class="cttab"><thead><tr><th>Program</th><th>Intake</th>${calT.cols.map((c,k)=>`<th><div class="row" style="gap:2px;flex-wrap:nowrap"><input data-ct="col" data-k="${k}" value="${esc(c)}" aria-label="Date column name" style="min-width:110px;font-weight:700"${ro}><button type="button" class="sq ghost" data-act="ctdelcol" data-k="${k}" aria-label="Remove column ${esc(c)}" title="Remove this column"${ro}>×</button></div></th>`).join("")}<th>Target</th><th>Enrolled</th><th>Status</th><th></th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
+<div class="row" style="margin-top:8px"><button type="button" data-act="ctaddrow"${ro}>+ Add row</button><button type="button" class="ghost" data-act="ctaddcol"${ro}>+ Add date column</button><button type="button" class="ghost" data-act="ctclear"${ro}>Clear table</button></div>
+<details class="draft" style="margin-top:12px"><summary><span><span class="st">Paste from Excel instead</span><span class="ss">Copy rows (with the header row) from Excel and they'll fill the table so you can check them first.</span></span></summary><div class="in"><textarea id="ct-paste" placeholder="Paste rows from Excel, including the header row"></textarea><div class="row" style="margin-top:8px"><button type="button" data-act="ctpaste"${ro}>Fill the table</button></div></div></details>
+<div class="row" style="margin-top:12px">${data.settings.groups.length?`<label for="imptab" style="margin:0">Add new programs to</label><select id="imptab" style="width:auto">${["programs",...data.settings.groups].map(g=>`<option value="${g}">${esc(nm(g))}</option>`).join("")}</select>`:""}<label for="dorder" style="margin:0">Pasted dates like 03/04/2027 mean</label><select id="dorder" style="width:auto"><option value="mdy">March 4 (MM/DD/YYYY)</option><option value="dmy">3 April (DD/MM/YYYY)</option></select><span style="flex:1"></span><button class="pri" data-act="ctimport"${ro}>Import</button></div>
+<p id="impmsg" class="hint">${esc(ctMsg)}</p>`}
+function ctUpdStatus(i){const el=$("cts-"+i);if(!el)return;const[st,sc]=ctStatus(calT.rows[i]);el.className="pill "+sc;el.textContent=st}
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||!t.dataset.ct||!calT)return;const i=+t.dataset.i,f=t.dataset.ct;
+  if(f==="col"){const k=+t.dataset.k,old=calT.cols[k],nw=t.value;calT.rows.forEach(r=>{if(old in r.vals){r.vals[nw]=r.vals[old];delete r.vals[old]}});calT.cols[k]=nw;return}
+  const r=calT.rows[i];if(!r)return;if(f==="v"){r.vals[calT.cols[+t.dataset.k]]=t.value}else if(f==="intake"||f==="target"||f==="enrolled"||f==="newName"){r[f]=t.value;if(f==="newName")r.prog=""}ctUpdStatus(i)});
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||t.dataset.ct!=="prog"||!calT)return;const r=calT.rows[+t.dataset.i];
+  if(t.value==="__new"){r._typing=true;r.prog="";render();$("ctn-"+t.dataset.i)?.focus();return}if(t.value==="__name")return;if(r.newName&&!r._typing&&t.value){data.settings.progMap=data.settings.progMap||{};data.settings.progMap[normN(r.newName)]=t.value;save()}r.prog=t.value;r.newName="";r._typing=false;render()});
+function ctPaste(){const txt=($("ct-paste").value||"").replace(/\r/g,"").trim();if(!txt){toast("Paste your rows first.");return}const order=$("dorder").value;
+  const rows=txt.split("\n").map(r=>r.split(r.includes("\t")?"\t":",").map(c=>c.trim().replace(/^"|"$/g,"")));const head=rows.shift();if(head.length<3){toast("I need at least three columns: Program, Intake and one date.");return}
+  const out=[];let bad=0;rows.filter(r=>r.some(c=>c)).forEach(r=>{const x=ctNew();const pn=r[0];const p=matchProg(pn)||data.programs.find(q=>q.name.toLowerCase()===String(pn).toLowerCase());if(p)x.prog=p.id;else if(pn)x.newName=pn;x.intake=r[1]||"";
+    head.slice(2).forEach((h,k)=>{const hl=(h||"").trim(),v=r[k+2]||"";if(!hl)return;if(/^target/i.test(hl)){x.target=v;return}if(/^enrol/i.test(hl)){x.enrolled=v;return}if(/^(code|short\s*code|program\s*code)$/i.test(hl))return;
+      if(!calT.cols.some(c=>c.toLowerCase()===hl.toLowerCase()))calT.cols.push(hl);const col=calT.cols.find(c=>c.toLowerCase()===hl.toLowerCase());if(!v)return;const d=parseDate(v,order);if(d)x.vals[col]=d;else bad++});out.push(x)});
+  calT.rows=out.length?out:[ctNew()];ctMsg=`Filled ${out.length} row${out.length===1?"":"s"}${bad?`. ${bad} date${bad>1?"s":""} couldn't be read and were left blank`:""}. Check the programs, then Import.`;render()}
+function ctImport(){const ok=calT.rows.filter(r=>(r.prog||r.newName)&&r.intake.trim());const skipped=calT.rows.filter(r=>!(r.prog||r.newName)&&(r.intake.trim()||Object.values(r.vals).some(Boolean))).length;
+  if(!ok.length){toast(skipped?"Choose a program for each row first.":"Fill in at least one row.");return}
+  let nP=0,nI=0,nU=0;const grp=($("imptab")&&$("imptab").value)||"programs";
+  ok.forEach(r=>{let p=r.prog&&data.programs.find(x=>x.id===r.prog);if(!p){p=data.programs.find(x=>x.name.toLowerCase()===r.newName.toLowerCase());if(!p){p={id:uid(),name:r.newName,links:[],drafts:[],intakes:[],group:grp};data.programs.push(p);nP++}}
+    let i=p.intakes.find(x=>x.name.trim().toLowerCase()===r.intake.trim().toLowerCase());if(!i){i={id:uid(),name:r.intake.trim(),target:"",enrolled:"",dates:[]};p.intakes.push(i);nI++}else nU++;
+    if(r.target!=="")i.target=String(parseInt(r.target)||0);if(r.enrolled!=="")i.enrolled=String(parseInt(r.enrolled)||0);
+    calT.cols.forEach(c=>{const v=r.vals[c];const hl=(c||"").trim();if(!v||!hl)return;const ex=i.dates.find(x=>x.label.trim().toLowerCase()===hl.toLowerCase());if(ex)ex.date=v;else i.dates.push({label:hl,date:v})})});
+  normalize(data);save(true);ctMsg=`Done: ${nI} new intake${nI===1?"":"s"}, ${nU} updated${nP?`, ${nP} new program${nP===1?"":"s"}`:""}${skipped?`. ${skipped} row${skipped>1?"s":""} without a program skipped`:""}.`;calT.rows=[ctNew(),ctNew(),ctNew()];render();toast("Calendar imported")}
+function ctAct(a,b){if(!/^ct/.test(a))return false;if(readOnly)return true;ctInit();
+  if(a==="ctaddrow"){calT.rows.push(ctNew());render();return true}
+  if(a==="ctdelrow"){calT.rows.splice(+b.dataset.i,1);if(!calT.rows.length)calT.rows.push(ctNew());render();return true}
+  if(a==="ctaddcol"){let n=1;while(calT.cols.includes("New date "+n))n++;calT.cols.push("New date "+n);render();return true}
+  if(a==="ctdelcol"){const c=calT.cols.splice(+b.dataset.k,1)[0];calT.rows.forEach(r=>delete r.vals[c]);render();return true}
+  if(a==="ctclear"){calT={cols:CT_DEF.slice(),rows:[ctNew(),ctNew(),ctNew()]};ctMsg="";render();return true}
+  if(a==="ctpaste"){ctPaste();return true}
+  if(a==="ctimport"){ctImport();return true}
+  return false}
 
 document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest(".drop"))e.preventDefault()});
 document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest(".drop");if(!z)return;e.preventDefault();const f=e.dataTransfer.files[0];if(!f)return;const inp=z.querySelector("input[type=file]");try{const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.dispatchEvent(new Event("change",{bubbles:true}))}catch(x){}});
